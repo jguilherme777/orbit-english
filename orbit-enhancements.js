@@ -27,14 +27,6 @@
     document.addEventListener('pointermove', e => { const b=e.target.closest('.primary,.small-button'); if (!b) return; const r=b.getBoundingClientRect(); b.style.setProperty('--mag-x', `${Math.max(-3,Math.min(3,(e.clientX-r.left-r.width/2)*.035))}px`); b.style.setProperty('--mag-y', `${Math.max(-3,Math.min(3,(e.clientY-r.top-r.height/2)*.035))}px`); b.classList.add('magnetic'); }, {passive:true});
     document.addEventListener('pointerout', e => { const b=e.target.closest('.magnetic'); if(b && !b.contains(e.relatedTarget)) {b.classList.remove('magnetic');b.style.removeProperty('--mag-x');b.style.removeProperty('--mag-y');} });
   }
-  const originalGo = go; let navigationToken = 0;
-  go = function(page) {
-    if (!pages[page]) return; const active=document.querySelector('.page.active'); const token=++navigationToken;
-    if (!active || active.id===page || reduced()) { if(active)active.classList.remove('is-leaving'); originalGo(page); return; }
-    active.classList.add('is-leaving');
-    setTimeout(() => { if(token!==navigationToken)return; active.classList.remove('is-leaving'); window.scrollTo({top:0,behavior:'instant'}); originalGo(page); }, 180);
-  };
-
   // A fala é sintetizada no aparelho, não cria nem envia arquivos de áudio.
   let voices=[];
   const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -78,7 +70,7 @@
     if(!word||!meaning){error.textContent='Preencha o Front e o Back.';return;}
     if(duplicate(word,editingId||'')){error.textContent='Já existe um card com este Front.';return;}
     const isNew=!editingId; if(!storeCustom({word,meaning,context,tags},editingId))return;
-    closeModal(); if($('#revisar').classList.contains('active'))renderReview(); if($('#pratica').classList.contains('active'))renderPractice();
+    closeModal(); renderReview(); if(practiceTab==='palavras')renderPractice();
     if(isNew){ if(speak(word))notify('Card salvo! O áudio usa a voz do navegador.'); }else notify('Card atualizado; seu histórico foi preservado.');
   });
 
@@ -141,7 +133,7 @@
     $('#addCard').onclick=()=>openModal();$('#exportTSV').onclick=exportTSV;$('#importTSV').onchange=e=>{importTSV(e.target.files[0]);e.target.value=''};
     document.querySelectorAll('[data-edit-card]').forEach(b=>b.onclick=()=>openModal(b.dataset.editCard));document.querySelectorAll('[data-delete-card]').forEach(b=>b.onclick=()=>deleteCustom(b.dataset.deleteCard));
   };
-  pages.revisar=renderReview;
+  pages.flashcards=renderReview;
   // A antiga tela de palavras continua funcional, mas passa pela mesma validação.
   document.addEventListener('click',e=>{if(e.target.id!=='addWord')return;e.preventDefault();e.stopImmediatePropagation();const word=$('#word').value.trim(),meaning=$('#meaning').value.trim(),context=$('#context').value.trim();if(!word||!meaning){notify('Preencha a palavra e o significado.');return}if(duplicate(word)){notify('Já existe um card com este Front.');return}if(storeCustom({word,meaning,context,tags:[]})){renderPractice();if(speak(word))notify('Card adicionado à revisão!')}},true);
 })();
