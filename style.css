@@ -80,5 +80,60 @@ body,.sidebar,.topbar,.panel,.modal-panel,.modal-overlay,input,select,textarea,.
 @keyframes scroll-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes scroll-orbit-reverse{from{transform:rotate(0deg)}to{transform:rotate(-280deg)}}@keyframes scroll-orbit-slow{from{transform:rotate(0deg)}to{transform:rotate(180deg)}}
 .motion-paused *,.motion-paused *::before,.motion-paused *::after{animation-play-state:paused!important}
 @media(max-width:720px){.cosmos{opacity:.43}.cosmos-stage{width:110vw;right:-46vw;top:20vh}.plane-three{display:none}.stars-far .orbit-star:nth-child(n+12),.stars-near .orbit-star:nth-child(n+6){display:none}.nav-item.active::after{right:5px;top:7px}.theme-toggle{flex-shrink:0}}
-@media(prefers-reduced-motion:reduce){.cosmos *,.nav-item.active::after{animation:none!important}.scroll-rotation{transform:none!important}.cosmos-stage,.solar-plane,.traveler,.theme-toggle span{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.cosmos *,.nav-item.active::after{animation:none!important}.cosmos-stage,.solar-plane,.traveler,.theme-toggle span{transition:none!important}}
 .lite .cosmos *,.lite .nav-item.active::after{animation:none!important}.lite .scroll-rotation{transform:none!important}
+
+/* ================================================================
+   ORBIT CONTÍNUO — navegação na janela e órbitas dirigidas por scroll.
+   A animação autônoma permanece em CSS caso o JavaScript falhe.
+   ================================================================ */
+:root,[data-theme="dark"]{--glass:rgba(25,28,40,.82);--glass-strong:rgba(21,23,32,.9);--orbit-line:rgba(139,124,255,.7);--orbit-line-cyan:rgba(79,209,255,.55);--space-shadow:rgba(5,7,17,.32);--sticky-offset:82px}
+[data-theme="light"]{--glass:rgba(255,255,255,.84);--glass-strong:rgba(255,255,255,.93);--orbit-line:rgba(91,75,219,.62);--orbit-line-cyan:rgba(8,145,178,.5);--space-shadow:rgba(30,24,75,.12)}
+html{scroll-padding-top:var(--sticky-offset)}
+body{overflow-x:clip}
+.app,.main-wrap,main{background:transparent}
+.page,.page.active{display:block;min-height:100svh;animation:none;scroll-margin-top:var(--sticky-offset);padding-bottom:36px}
+.page+.page{border-top:1px solid var(--line)}
+.sidebar{background:var(--glass-strong)}
+.topbar{position:sticky;top:0;z-index:4;background:var(--glass-strong)}
+.panel,.stat,.modal-panel,.review-card,.flash-face,.library-link,.unit,.hint{background:var(--glass)}
+.journey{background:linear-gradient(135deg,var(--accent-soft),var(--glass))}
+@supports (backdrop-filter:blur(4px)){.sidebar,.topbar,.modal-panel{backdrop-filter:blur(8px)}}
+.personal-list{max-height:none;overflow:visible}
+.cosmos{opacity:.9}.cosmos-stage{transition:none}.solar-plane,.traveler{transition:none}
+.solar-ring,.ring-two,.ring-three{border-color:var(--orbit-line);box-shadow:0 0 13px var(--accent-glow)}
+.ring-two{border-color:var(--orbit-line-cyan)}
+.scroll-one,.scroll-two,.scroll-three{animation:none!important}
+.planet,.planet-two,.planet-three,.traveler{background:var(--accent);box-shadow:0 0 18px var(--accent-glow)}
+.planet-tone{position:absolute;inset:0;display:block;border-radius:50%;background:var(--accent-2);opacity:0;pointer-events:none}
+.planet,.planet-tone,.traveler,.solar-ring,.orbit-star{transition:background-color 400ms var(--ease-out),border-color 400ms var(--ease-out)}
+.cosmos-sun{background:var(--accent-2);box-shadow:0 0 24px var(--cyan-glow)}
+.continuous-ready .motion-item{opacity:0;transform:translateY(16px)}
+.continuous-ready .motion-item.motion-in{animation:continuous-reveal 600ms var(--ease-out) var(--motion-delay,0ms) both}
+@keyframes continuous-reveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.orbit-debug{position:fixed;right:12px;bottom:12px;z-index:950;background:var(--glass-strong);border:1px solid var(--orbit-line);border-radius:8px;padding:9px 11px;color:var(--text);font:11px/1.55 ui-monospace,monospace;white-space:pre;pointer-events:none;box-shadow:0 5px 18px var(--space-shadow)}
+@media(max-width:720px){
+ :root{--sticky-offset:155px}
+ .sidebar{position:fixed;inset:0 0 auto;z-index:10;width:100%;padding:10px 14px 8px}
+ .main-wrap{padding-top:var(--mobile-nav-height,112px)}
+ .topbar{top:var(--mobile-nav-height,112px)}
+ .cosmos-stage{width:130vw;right:-50vw;top:22vh}
+ .plane-three{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .continuous-ready .motion-item{opacity:1!important;transform:none!important;animation:none!important}
+ /* Movimento reduzido mantém apenas a órbita autônoma muito lenta. */
+ .cosmos .solar-ring{animation:solar-rotate 120s cubic-bezier(.45,0,.55,1) infinite!important}
+ .cosmos .ring-two{animation-direction:reverse!important;animation-duration:150s!important}
+ .cosmos .ring-three{animation-duration:180s!important}
+ .cosmos .moon-orbit{animation:solar-rotate 80s cubic-bezier(.45,0,.55,1) infinite reverse!important}
+}
+.lite .cosmos .solar-ring,.lite .cosmos .moon-orbit{animation:none!important}
+.motion-paused .cosmos *{animation-play-state:paused!important}
+/* O modo leve explicitamente escolhido mantém todo o conteúdo legível. */
+.lite .motion-item{opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:no-preference){
+ .cosmos .ring-one{animation-duration:34s;animation-direction:normal}
+ .cosmos .ring-two{animation-duration:48s;animation-direction:reverse}
+ .cosmos .ring-three{animation-duration:68s;animation-direction:normal}
+}
