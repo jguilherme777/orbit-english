@@ -1,22 +1,424 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10121b"><script>(function(){try{var t=localStorage.getItem('orbit-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='light'?'#F6F5FB':'#10121b'}catch(e){document.documentElement.dataset.theme='dark'}})()</script><title>Orbit English — seu inglês em movimento</title><link rel="icon" href="logo.svg?v=3"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=5"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head><body>
-<script>setTimeout(function(){var e=document.getElementById("orbit-loader");if(e)e.remove()},4000)</script><div id="orbit-loader" class="orbit-loader" role="status" aria-label="Carregando Orbit English"><div class="loader-mark"><img src="logo.svg?v=3" alt=""><span class="loader-ring"></span></div><strong>orbit<span>.</span></strong><div class="loader-progress"><span>PREPARANDO SUA JORNADA</span><b id="loader-count">0%</b></div><div class="loader-track"><i id="loader-bar"></i></div></div><noscript><style>#orbit-loader{display:none!important}</style></noscript>
-<div class="space-background" aria-hidden="true"><div class="saturn-image" id="saturn-image"></div><div class="saturn-veil"></div><canvas id="saturn-canvas"></canvas></div><div class="app"><aside class="sidebar"><a href="#visao-geral" class="brand" aria-label="Orbit English, início"><img src="logo.svg?v=3" alt=""><span>orbit<span class="brand-dot">.</span><small>ENGLISH</small></span></a><div class="menu-label">SEU ESPAÇO</div><nav class="side-nav" aria-label="Navegação principal"><button class="nav-item active" data-page="visao-geral"><span class="ico">◫</span> Visão geral</button><button class="nav-item" data-page="flashcards"><span class="ico">▱</span> Flashcards <span class="side-count" id="sideDue">0</span></button><button class="nav-item" data-page="plano"><span class="ico">▦</span> Plano de estudo</button><button class="nav-item" data-page="pomodoro"><span class="ico">◷</span> Pomodoro</button><div class="menu-label">PRATIQUE</div><button class="nav-item" data-page="fala-escrita"><span class="ico">◌</span> Fala & escrita</button><button class="nav-item" data-page="biblioteca"><span class="ico">⌁</span> Biblioteca</button><button class="nav-item" data-page="configuracoes"><span class="ico">⚙</span> Configurações</button></nav><div class="side-bottom"><div class="side-star">✦</div><b>Um dia de cada vez.</b><p>Pequenos passos criam grandes conversas.</p><button class="text-link" data-go="pomodoro">Começar a focar ↗</button></div><div class="sidebar-foot">FEITO PARA IR MAIS LONGE <span>↗</span></div></aside>
-<div class="main-wrap"><header class="topbar"><div class="crumb">SEU ESPAÇO <span>/</span> <b id="crumb">VISÃO GERAL</b></div><div class="top-right"><span class="online-dot"></span><span>Seu progresso, seu ritmo</span><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ativar tema claro" title="Alternar tema"><span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">☾</span></button><button class="avatar" data-go="configuracoes" aria-label="Configurações">O</button></div></header><main id="main">
-<section id="visao-geral" class="page"><div class="page-heading"><div><div class="eyebrow"><span class="spark">✦</span> SEU ESPAÇO DE APRENDIZADO</div><h1>Seu inglês está<br><em>em movimento.</em></h1><p>Um pouco todos os dias. Um mundo de possibilidades.</p><div class="hero-actions"><button class="primary" data-go="flashcards">Começar revisão <span>↗</span></button><button class="secondary" data-go="plano">Ver meu plano <span>→</span></button></div></div></div>
-<div class="orbit-marquee" aria-hidden="true"><div class="orbit-marquee-track"><span>LEARN EVERY DAY ✦ SPEAK WITH CONFIDENCE ✦ KEEP MOVING ✦ </span><span>LEARN EVERY DAY ✦ SPEAK WITH CONFIDENCE ✦ KEEP MOVING ✦ </span></div></div><div class="section-title"><div><span class="eyebrow">UM PASSO DE CADA VEZ</span><h2>Seu progresso <span>↗</span></h2></div><span class="date-tag" id="today"></span></div><div class="stats"><div class="stat panel"><div class="stat-top"><span>PARA REVISAR</span><span>↗</span></div><div class="stat-num" id="statDue">0</div><div class="stat-bottom"><span class="status-dot"></span> cartões disponíveis</div><div class="stat-art cards-art">▱</div></div><div class="stat panel"><div class="stat-top"><span>SEQUÊNCIA</span><span>↗</span></div><div class="stat-num"><span id="statStreak">0</span><small> dias</small></div><div class="stat-bottom"><span class="status-dot purple"></span> consistência é tudo</div><div class="stat-art">✳</div></div><div class="stat panel"><div class="stat-top"><span>SEU UNIVERSO</span><span>↗</span></div><div class="stat-num"><span id="statTotal">0</span><small> cards</small></div><div class="stat-bottom"><span class="status-dot blue"></span> prontos para explorar</div><div class="stat-art">◎</div></div></div>
-<div class="dashboard-grid"><div class="panel journey"><div class="panel-label">SUA JORNADA <span>↗</span></div><div class="journey-inner"><div><span class="mini-pill">B1 → B2</span><h3>Seu próximo<br>grande passo.</h3><p>Construa confiança, uma expressão de cada vez.</p><button class="small-button" data-go="flashcards">Explorar flashcards <span>→</span></button></div><div class="journey-circle"><span>✦</span></div></div></div><div class="panel routine"><div class="panel-label">SEU RITMO <span>✳</span></div><h3>Hoje é um ótimo<br>dia para começar.</h3><p>Revisão ativa + foco. A combinação que faz seu inglês evoluir.</p><div class="routine-row"><span class="routine-icon">◷</span><div><b>Uma sessão de foco</b><small>25 minutos só para você</small></div><button class="round-button" data-go="pomodoro" aria-label="Abrir Pomodoro">↗</button></div></div></div><div class="bottom-note"><span>ORBIT ENGLISH © <span id="year"></span></span><span>PROGRESSO, NÃO PERFEIÇÃO ✦</span></div></section>
-<div class="section-transition" aria-hidden="true"><b>01 / 07</b><div><span>KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦ KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦</span></div></div>
-<section id="flashcards" class="page"><div class="page-intro"><span class="eyebrow">APRENDER · LEMBRAR · USAR</span><h1>Faça o conhecimento <em>ficar.</em></h1><p>Seus cartões do English Mastery, com prática ativa e revisão espaçada.</p></div><div id="review"></div></section>
-<div class="section-transition" aria-hidden="true"><b>02 / 07</b><div><span>KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦ KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦</span></div></div>
-<section id="plano" class="page"><div class="page-intro"><span class="eyebrow">A JORNADA CONTINUA</span><h1>Um plano, <em>seu ritmo.</em></h1><p>Escolha seu dia, marque o que concluiu e mantenha o movimento.</p></div><div id="plan"></div></section>
-<div class="section-transition" aria-hidden="true"><b>03 / 07</b><div><span>KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦ KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦</span></div></div>
-<section id="pomodoro" class="page"><div class="page-intro"><span class="eyebrow">UM MOMENTO PARA VOCÊ</span><h1>Mais foco, <em>menos ruído.</em></h1><p>Escolha um ciclo e dê atenção ao que importa agora.</p></div><div id="focus"></div></section>
-<div class="section-transition" aria-hidden="true"><b>04 / 07</b><div><span>KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦ KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦</span></div></div>
-<section id="fala-escrita" class="page"><div class="page-intro"><span class="eyebrow">TRANSFORME CONHECIMENTO EM CONVERSA</span><h1>Hora de <em>se expressar.</em></h1><p>Pratique em voz alta e registre suas ideias em inglês.</p></div><div id="practice"></div></section>
-<div class="section-transition" aria-hidden="true"><b>05 / 07</b><div><span>KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦ KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦</span></div></div>
-<section id="biblioteca" class="page"><div class="page-intro"><span class="eyebrow">O MUNDO É SUA SALA DE AULA</span><h1>Alimente sua <em>curiosidade.</em></h1><p>Uma seleção para ouvir, ler e descobrir inglês de verdade.</p></div><div id="library"></div></section>
-<div class="section-transition" aria-hidden="true"><b>06 / 07</b><div><span>KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦ KEEP LEARNING ✦ KEEP MOVING ✦ SPEAK WITH CONFIDENCE ✦</span></div></div>
-<section id="configuracoes" class="page"><div class="page-intro"><span class="eyebrow">SEU ESPAÇO, DO SEU JEITO</span><h1>Suas <em>preferências.</em></h1><p>Cuide dos seus dados e personalize sua experiência.</p></div><div id="settings"></div></section>
-</main></div></div><nav class="progress-rail" aria-label="Progresso das seções"><a href="#visao-geral" aria-label="Ir para Visão geral"><span></span></a><a href="#flashcards" aria-label="Ir para Flashcards"><span></span></a><a href="#plano" aria-label="Ir para Plano de estudo"><span></span></a><a href="#pomodoro" aria-label="Ir para Pomodoro"><span></span></a><a href="#fala-escrita" aria-label="Ir para Fala e escrita"><span></span></a><a href="#biblioteca" aria-label="Ir para Biblioteca"><span></span></a><a href="#configuracoes" aria-label="Ir para Configurações"><span></span></a></nav><div id="toast" role="status" aria-live="polite"></div>
-<div id="card-modal" class="modal-overlay" hidden><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="panel-label">SEU VOCABULÁRIO <button type="button" class="modal-close" id="modal-close" aria-label="Fechar">×</button></div><h2 id="modal-title">Adicionar card</h2><p class="muted">Crie um cartão para praticar com repetição espaçada.</p><form id="card-form"><label>Front · inglês <input id="card-front" required maxlength="500" autocomplete="off"></label><label>Back · português <textarea id="card-back" required maxlength="2000" rows="3"></textarea></label><label>Exemplo · opcional <textarea id="card-example" maxlength="2000" rows="2"></textarea></label><label>Tags · opcional, separadas por vírgula <input id="card-tags" maxlength="500" placeholder="trabalho, viagens"></label><p class="modal-error" id="card-error" role="alert"></p><div class="btn-row"><button class="primary" type="submit">Salvar card <span>↗</span></button><button class="secondary" type="button" id="modal-cancel">Cancelar</button></div></form></div></div>
-<script src="cards.js?v=5"></script><script src="app.js?v=5"></script><script src="orbit-enhancements.js?v=5"></script><script src="continuous.js?v=5"></script><script type="module" src="orbit3d.js?v=5"></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d16">
+  <meta name="color-scheme" content="dark light">
+  <title>Orbit English — seu inglês em movimento</title>
+  <meta name="description" content="Estude inglês com flashcards de repetição espaçada, plano semanal, Pomodoro, tradutor com dicionário e uma cena 3D do sistema solar. Progresso salvo no seu navegador.">
+  <link rel="canonical" href="https://jguilherme777.github.io/orbit-english/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Orbit English">
+  <meta property="og:title" content="Orbit English — seu inglês em movimento">
+  <meta property="og:description" content="Flashcards com repetição espaçada, plano de estudo, Pomodoro, tradutor e dicionário em uma jornada pelo sistema solar.">
+  <meta property="og:url" content="https://jguilherme777.github.io/orbit-english/">
+  <meta property="og:image" content="https://jguilherme777.github.io/orbit-english/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orbit English — um sistema solar com planetas e o lema seu inglês em movimento">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Orbit English — seu inglês em movimento">
+  <meta name="twitter:description" content="Flashcards com repetição espaçada, plano de estudo, Pomodoro, tradutor e dicionário em uma jornada pelo sistema solar.">
+  <meta name="twitter:image" content="https://jguilherme777.github.io/orbit-english/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=6">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest?v=6">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css?v=6">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Orbit English","url":"https://jguilherme777.github.io/orbit-english/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":["pt-BR","en","es","uk","fr","de"],"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"description":"Plataforma estática de estudo de inglês com repetição espaçada, plano de estudo, Pomodoro, tradutor e dicionário."}</script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('orbit-theme');
+        var system = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : system;
+      } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+    })();
+  </script>
+  <style>html{background:#0b0d16}html[data-theme="light"]{background:#f4f3fb}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Pular para o conteúdo</a>
+
+  <div class="space-fallback" aria-hidden="true">
+    <span class="fallback-glow"></span>
+    <span class="fallback-stars"></span>
+  </div>
+  <canvas id="orbit-canvas" aria-hidden="true"></canvas>
+
+  <div id="orbit-loader" class="orbit-loader" role="status" aria-label="Carregando Orbit English" data-i18n-aria="loader.label">
+    <div class="loader-mark"><img src="logo.svg?v=6" width="48" height="48" alt=""><span class="loader-ring"></span></div>
+    <strong>orbit<span>.</span></strong>
+    <div class="loader-track"><i id="loader-bar"></i></div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2.2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/><path d="M7 12h6M7 16h4"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.4"/><path d="M7.5 2.5v4M16.5 2.5v4M3 9.5h18M7.5 13h3M13.5 13h3M7.5 17h3"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.2"/><path d="M12 9v4.4l2.8 1.8M9 2h6M12 2v2.6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M6 5c0 4.5 3 7.5 7 9M10.5 5c0 4-3 7.5-7 9"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 6h8M8 10h6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.38.5.7.9.86"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4L19 12 7 4.8Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 13h9.4l.8-13M10 11v5.5M14 11v5.5"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4v-5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 20l-4-4 4-4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 3.8 5.5 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16l.7 2.1 2.1.7-2.1.7L19 22l-.7-2.5-2.1-.7 2.1-.7L19 16Z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.6 0-2.6-1.4-4.6-3.2-6.4C14 7.2 13 5.6 13 3c-3 1.6-5 4.4-5 7.2 0 1.3.4 2.4 1.1 3.3-.9.2-1.8.9-2.3 1.8 1.6.4 2.7 1.2 3.2 2.4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.4l3.4 2"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.6"/><rect x="17" y="14" width="4" height="7" rx="1.6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="m2 2 20 20M8.5 8.5a10 10 0 0 1 12 1.5M5 12a10 10 0 0 1 2.5-1.7M8.5 15.5a5 5 0 0 1 7 0M12 19h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+    <symbol id="i-graduation" viewBox="0 0 24 24"><path d="M2 8.5 12 4l10 4.5-10 4.5L2 8.5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5M22 8.5V15"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a href="#visao-geral" class="brand" aria-label="Orbit English, início" data-go="visao-geral">
+        <img src="logo.svg?v=6" width="38" height="38" alt="">
+        <span>orbit<span class="brand-dot">.</span><small>ENGLISH</small></span>
+      </a>
+
+      <div class="menu-label" data-i18n="nav.section.space">SEU ESPAÇO</div>
+      <nav class="side-nav" aria-label="Navegação principal" data-i18n-aria="a11y.mainNav">
+        <button class="nav-item active" data-go="visao-geral" data-page="visao-geral">
+          <svg class="ico" aria-hidden="true"><use href="#i-overview"/></svg>
+          <span data-i18n="nav.overview">Visão geral</span>
+        </button>
+        <button class="nav-item" data-go="flashcards" data-page="flashcards">
+          <svg class="ico" aria-hidden="true"><use href="#i-cards"/></svg>
+          <span data-i18n="nav.cards">Flashcards</span>
+          <span class="side-count" id="sideDue">0</span>
+        </button>
+        <button class="nav-item" data-go="plano" data-page="plano">
+          <svg class="ico" aria-hidden="true"><use href="#i-plan"/></svg>
+          <span data-i18n="nav.plan">Plano de estudo</span>
+        </button>
+        <button class="nav-item" data-go="pomodoro" data-page="pomodoro">
+          <svg class="ico" aria-hidden="true"><use href="#i-focus"/></svg>
+          <span data-i18n="nav.focus">Pomodoro</span>
+        </button>
+        <div class="menu-label" data-i18n="nav.section.practice">PRATIQUE</div>
+        <button class="nav-item" data-go="fala-escrita" data-page="fala-escrita">
+          <svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>
+          <span data-i18n="nav.practice">Fala &amp; escrita</span>
+        </button>
+        <button class="nav-item" data-go="tradutor" data-page="tradutor">
+          <svg class="ico" aria-hidden="true"><use href="#i-translate"/></svg>
+          <span data-i18n="nav.translate">Tradutor</span>
+        </button>
+        <button class="nav-item" data-go="biblioteca" data-page="biblioteca">
+          <svg class="ico" aria-hidden="true"><use href="#i-library"/></svg>
+          <span data-i18n="nav.library">Biblioteca</span>
+        </button>
+        <button class="nav-item" data-go="configuracoes" data-page="configuracoes">
+          <svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg>
+          <span data-i18n="nav.settings">Configurações</span>
+        </button>
+      </nav>
+
+      <div class="side-bottom">
+        <svg class="side-star" aria-hidden="true"><use href="#i-spark"/></svg>
+        <b data-i18n="side.title">Pequenos passos, grandes conversas.</b>
+        <p data-i18n="side.text">Cinco minutos hoje valem mais que duas horas no domingo.</p>
+        <button class="text-link" data-go="pomodoro"><span data-i18n="side.cta">Começar a focar</span> <svg class="mini-ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+      </div>
+      <div class="sidebar-foot"><span data-i18n="side.foot">FEITO PARA IR MAIS LONGE</span></div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="crumb"><span data-i18n="top.crumb">SEU ESPAÇO</span> <span aria-hidden="true">/</span> <b id="crumb" data-i18n="nav.overview">VISÃO GERAL</b></div>
+        <div class="top-right">
+          <span class="online-dot" aria-hidden="true"></span>
+          <span class="top-status" data-i18n="top.status">Seu progresso, seu ritmo</span>
+
+          <div class="lang-menu" id="langMenu">
+            <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma" data-i18n-aria="a11y.language">
+              <svg class="mini-ico" aria-hidden="true"><use href="#i-globe"/></svg>
+              <span id="langCurrent">PT</span>
+              <svg class="mini-ico chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <ul class="lang-list" id="langList" role="listbox" aria-label="Idioma" data-i18n-aria="a11y.langList">
+              <li><button type="button" role="option" data-lang="pt-BR">Português (BR)</button></li>
+              <li><button type="button" role="option" data-lang="en">English</button></li>
+              <li><button type="button" role="option" data-lang="es">Español</button></li>
+              <li><button type="button" role="option" data-lang="uk">Українська</button></li>
+              <li><button type="button" role="option" data-lang="fr">Français</button></li>
+              <li><button type="button" role="option" data-lang="de">Deutsch</button></li>
+            </ul>
+          </div>
+
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema" data-i18n-aria="a11y.theme">
+            <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+            <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          </button>
+          <button class="avatar" data-go="configuracoes" aria-label="Configurações" data-i18n-aria="a11y.settings">O</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="sidebar" aria-label="Abrir menu" data-i18n-aria="a11y.menu">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </header>
+
+      <main id="main">
+        <section id="visao-geral" class="page" data-page="visao-geral">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <div class="eyebrow"><svg class="mini-ico spark" aria-hidden="true"><use href="#i-spark"/></svg> <span data-i18n="overview.eyebrow">SEU ESPAÇO DE APRENDIZADO</span></div>
+              <h1><span data-i18n="overview.title1">Seu inglês está</span><br><em data-i18n="overview.title2">em movimento.</em></h1>
+              <p data-i18n="overview.subtitle">Um pouco todos os dias, com direção. O resto é consequência.</p>
+              <div class="hero-actions">
+                <button class="primary" data-go="flashcards" data-portal="flashcards">
+                  <span data-i18n="overview.cta">Começar revisão</span>
+                  <svg class="btn-ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="secondary" data-go="plano">
+                  <span data-i18n="overview.cta2">Ver meu plano</span>
+                  <svg class="btn-ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title">
+            <div>
+              <span class="eyebrow" data-i18n="overview.progress.eyebrow">UM PASSO DE CADA VEZ</span>
+              <h2><span data-i18n="overview.progress.title">Seu progresso</span> <svg class="mini-ico accent" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></h2>
+            </div>
+            <span class="date-tag" id="today"></span>
+          </div>
+
+          <div class="stats">
+            <div class="stat panel">
+              <div class="stat-top"><span data-i18n="overview.stat.due">PARA REVISAR</span><svg class="mini-ico" aria-hidden="true"><use href="#i-cards"/></svg></div>
+              <div class="stat-num" id="statDue">0</div>
+              <div class="stat-bottom"><span class="status-dot"></span> <span data-i18n="overview.stat.dueHint">cartões disponíveis</span></div>
+              <svg class="stat-art" aria-hidden="true"><use href="#i-cards"/></svg>
+            </div>
+            <div class="stat panel">
+              <div class="stat-top"><span data-i18n="overview.stat.streak">SEQUÊNCIA</span><svg class="mini-ico" aria-hidden="true"><use href="#i-flame"/></svg></div>
+              <div class="stat-num"><span id="statStreak">0</span><small data-i18n="overview.stat.days"> dias</small></div>
+              <div class="stat-bottom"><span class="status-dot purple"></span> <span data-i18n="overview.stat.streakHint">consistência é tudo</span></div>
+              <svg class="stat-art" aria-hidden="true"><use href="#i-flame"/></svg>
+            </div>
+            <div class="stat panel">
+              <div class="stat-top"><span data-i18n="overview.stat.total">SEU UNIVERSO</span><svg class="mini-ico" aria-hidden="true"><use href="#i-star"/></svg></div>
+              <div class="stat-num"><span id="statTotal">0</span><small data-i18n="overview.stat.cards"> cards</small></div>
+              <div class="stat-bottom"><span class="status-dot blue"></span> <span data-i18n="overview.stat.totalHint">prontos para explorar</span></div>
+              <svg class="stat-art" aria-hidden="true"><use href="#i-star"/></svg>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel journey">
+              <div class="panel-label"><span data-i18n="journey.label">SUA JORNADA</span><span id="journeyPct">0%</span></div>
+              <div class="journey-inner">
+                <div class="journey-copy">
+                  <span class="mini-pill" id="journeyLevel">B1 → B2</span>
+                  <h3 id="journeyTitle" data-i18n="journey.title">Seu próximo grande passo.</h3>
+                  <p id="journeyText" data-i18n="journey.text">Cada dia concluído aproxima você da conversa que quer ter.</p>
+                  <div class="progress-line" aria-hidden="true"><i id="journeyBar"></i></div>
+                  <div class="milestones" id="milestones" aria-hidden="true">
+                    <span data-at="7">7</span><span data-at="30">30</span><span data-at="60">60</span><span data-at="90">90</span>
+                  </div>
+                </div>
+                <div class="journey-circle" id="journeyCircle">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                    <circle class="ring-fg" id="journeyRing" cx="60" cy="60" r="52"/>
+                  </svg>
+                  <div class="journey-circle-label"><b id="journeyDays">0</b><small data-i18n="journey.days">de 90 dias</small></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel routine">
+              <div class="panel-label"><span data-i18n="goal.label">META DE HOJE</span><span id="goalPct">0%</span></div>
+              <h3 id="goalTitle" data-i18n="goal.title">Hoje é um ótimo dia para começar.</h3>
+              <p id="goalText" data-i18n="goal.text">Sua meta padrão: revisar 10 cards ou concluir 1 Pomodoro.</p>
+              <div class="progress-line" aria-hidden="true"><i id="goalBar"></i></div>
+              <div class="routine-row">
+                <span class="routine-icon"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
+                <div><b id="goalCount">0 / 10 cards</b><small id="goalHint" data-i18n="goal.hint">Você escolhe como cumprir.</small></div>
+                <button class="round-button" data-go="pomodoro" aria-label="Abrir Pomodoro" data-i18n-aria="a11y.openFocus">
+                  <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </button>
+              </div>
+              <p class="motivation" id="motivation" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="bottom-note"><span>ORBIT ENGLISH © <span id="year"></span></span><span data-i18n="overview.foot">PROGRESSO, NÃO PERFEIÇÃO</span></div>
+        </section>
+
+        <div class="scene-gap" aria-hidden="true"></div>
+
+        <section id="flashcards" class="page" data-page="flashcards">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="cards.eyebrow">APRENDER · LEMBRAR · USAR</span>
+            <h1><span data-i18n="cards.title1">Faça o conhecimento</span> <em data-i18n="cards.title2">ficar.</em></h1>
+            <p data-i18n="cards.subtitle">Prática ativa com repetição espaçada. O intervalo certo, no momento certo.</p>
+          </div>
+          <div id="review"></div>
+        </section>
+
+        <div class="scene-gap" aria-hidden="true"></div>
+
+        <section id="plano" class="page" data-page="plano">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="plan.eyebrow">A JORNADA CONTINUA</span>
+            <h1><span data-i18n="plan.title1">Um plano,</span> <em data-i18n="plan.title2">seu ritmo.</em></h1>
+            <p data-i18n="plan.subtitle">Escolha o dia, conclua os blocos e mantenha o movimento.</p>
+          </div>
+          <div id="plan"></div>
+        </section>
+
+        <div class="scene-gap" aria-hidden="true"></div>
+
+        <section id="pomodoro" class="page" data-page="pomodoro">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="focus.eyebrow">UM MOMENTO PARA VOCÊ</span>
+            <h1><span data-i18n="focus.title1">Mais foco,</span> <em data-i18n="focus.title2">menos ruído.</em></h1>
+            <p data-i18n="focus.subtitle">Escolha um ciclo e dê atenção ao que importa agora.</p>
+          </div>
+          <div id="focus"></div>
+        </section>
+
+        <div class="scene-gap" aria-hidden="true"></div>
+
+        <section id="fala-escrita" class="page" data-page="fala-escrita">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="practice.eyebrow">TRANSFORME CONHECIMENTO EM CONVERSA</span>
+            <h1><span data-i18n="practice.title1">Hora de</span> <em data-i18n="practice.title2">se expressar.</em></h1>
+            <p data-i18n="practice.subtitle">Pratique em voz alta e registre suas ideias em inglês.</p>
+          </div>
+          <div id="practice"></div>
+        </section>
+
+        <div class="scene-gap" aria-hidden="true"></div>
+
+        <section id="tradutor" class="page" data-page="tradutor">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="translator.eyebrow">ENTENDA E USE</span>
+            <h1><span data-i18n="translator.title1">Do inglês para</span> <em data-i18n="translator.title2">o mundo.</em></h1>
+            <p data-i18n="translator.subtitle">Traduza ao vivo, ouça a pronúncia e transforme descobertas em flashcards.</p>
+          </div>
+          <div id="translator"></div>
+        </section>
+
+        <div class="scene-gap" aria-hidden="true"></div>
+
+        <section id="biblioteca" class="page" data-page="biblioteca">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="library.eyebrow">O MUNDO É SUA SALA DE AULA</span>
+            <h1><span data-i18n="library.title1">Alimente sua</span> <em data-i18n="library.title2">curiosidade.</em></h1>
+            <p data-i18n="library.subtitle">Uma seleção para ouvir, ler e descobrir inglês de verdade.</p>
+          </div>
+          <div id="library"></div>
+        </section>
+
+        <div class="scene-gap" aria-hidden="true"></div>
+
+        <section id="configuracoes" class="page" data-page="configuracoes">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="settings.eyebrow">SEU ESPAÇO, DO SEU JEITO</span>
+            <h1><span data-i18n="settings.title1">Suas</span> <em data-i18n="settings.title2">preferências.</em></h1>
+            <p data-i18n="settings.subtitle">Cuide dos seus dados e personalize a experiência.</p>
+          </div>
+          <div id="settings"></div>
+        </section>
+
+        <div class="scene-gap scene-gap-last" aria-hidden="true"></div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="progress-rail" aria-label="Progresso das seções" data-i18n-aria="a11y.sections">
+    <a href="#visao-geral" aria-label="Visão geral" data-i18n-aria="nav.overview"><span></span></a>
+    <a href="#flashcards" aria-label="Flashcards" data-i18n-aria="nav.cards"><span></span></a>
+    <a href="#plano" aria-label="Plano de estudo" data-i18n-aria="nav.plan"><span></span></a>
+    <a href="#pomodoro" aria-label="Pomodoro" data-i18n-aria="nav.focus"><span></span></a>
+    <a href="#fala-escrita" aria-label="Fala e escrita" data-i18n-aria="nav.practice"><span></span></a>
+    <a href="#tradutor" aria-label="Tradutor" data-i18n-aria="nav.translate"><span></span></a>
+    <a href="#biblioteca" aria-label="Biblioteca" data-i18n-aria="nav.library"><span></span></a>
+    <a href="#configuracoes" aria-label="Configurações" data-i18n-aria="nav.settings"><span></span></a>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <output id="debug" class="orbit-debug" hidden></output>
+
+  <div id="miniTimer" class="mini-timer" role="region" aria-label="Pomodoro" hidden data-lenis-prevent>
+    <button type="button" class="mini-grip" id="miniGrip" aria-label="Arrastar timer" data-i18n-aria="a11y.dragTimer">
+      <svg aria-hidden="true"><use href="#i-grip"/></svg>
+      <span data-i18n="focus.mini">Pomodoro</span>
+    </button>
+    <div class="mini-body">
+      <b id="miniTime">25:00</b>
+      <button type="button" class="mini-btn" id="miniToggle" aria-label="Pausar" data-i18n-aria="focus.pause">
+        <svg aria-hidden="true"><use href="#i-pause"/></svg>
+      </button>
+      <button type="button" class="mini-btn" id="miniExpand" aria-label="Abrir Pomodoro" data-i18n-aria="a11y.openFocus">
+        <svg aria-hidden="true"><use href="#i-expand"/></svg>
+      </button>
+      <button type="button" class="mini-btn" id="miniClose" aria-label="Fechar mini timer" data-i18n-aria="a11y.closeTimer">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="portal" class="portal" hidden aria-hidden="true"></div>
+  <button type="button" id="selectionTooltip" class="selection-tip" hidden data-lenis-prevent data-i18n="translator.selection">Traduzir</button>
+
+  <dialog id="card-modal" class="modal" data-lenis-prevent aria-labelledby="modal-title">
+    <form id="card-form" class="modal-panel" novalidate>
+      <div class="panel-label"><span id="modal-title" data-i18n="cards.modal.title">Adicionar card</span><button type="button" class="modal-close" data-close aria-label="Fechar" data-i18n-aria="a11y.close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="muted" data-i18n="cards.modal.subtitle">Crie um cartão para praticar com repetição espaçada.</p>
+      <label><span data-i18n="cards.modal.front">Front · inglês</span><input id="card-front" required maxlength="500" autocomplete="off"></label>
+      <label><span data-i18n="cards.modal.back">Back · português</span><textarea id="card-back" required maxlength="2000" rows="3"></textarea></label>
+      <label><span data-i18n="cards.modal.example">Exemplo · opcional</span><textarea id="card-example" maxlength="2000" rows="2"></textarea></label>
+      <label><span data-i18n="cards.modal.tags">Tags · opcional, separadas por vírgula</span><input id="card-tags" maxlength="500" data-i18n-placeholder="cards.modal.tagsPlaceholder" placeholder="trabalho, viagens"></label>
+      <p class="modal-error" id="card-error" role="alert"></p>
+      <div class="btn-row">
+        <button class="primary" type="submit"><span data-i18n="cards.modal.save">Salvar card</span> <svg class="btn-ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+        <button class="secondary" type="button" data-close data-i18n="common.cancel">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/main.js?v=6"></script>
+</body>
+</html>

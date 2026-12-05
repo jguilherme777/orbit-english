@@ -1,1 +1,42 @@
-{"name":"Orbit English","short_name":"Orbit","start_url":"./","display":"standalone","background_color":"#10121b","theme_color":"#10121b","icons":[{"src":"logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "id": "./",
+  "name": "Orbit English — seu inglês em movimento",
+  "short_name": "Orbit",
+  "description": "Flashcards com repetição espaçada, plano de estudo, Pomodoro, tradutor e dicionário em uma jornada pelo sistema solar.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b0d16",
+  "theme_color": "#0b0d16",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Revisar flashcards",
+      "short_name": "Revisar",
+      "url": "./#flashcards",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Abrir Pomodoro",
+      "short_name": "Pomodoro",
+      "url": "./#pomodoro",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Abrir tradutor",
+      "short_name": "Tradutor",
+      "url": "./#tradutor",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
