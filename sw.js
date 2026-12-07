@@ -1,6 +1,6 @@
 /* Service worker versionado: app shell offline, cache-first para arquivos locais. */
 
-const VERSION = 'orbit-v6.0.0';
+const VERSION = 'orbit-v6.1.0';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 
@@ -29,7 +29,7 @@ const CORE = [
   'js/translator.js',
   'js/library.js',
   'js/settings.js',
-  'js/scene.js',
+  'js/orbit3d.js',
   'vendor/three.module.js',
   'vendor/lenis.mjs',
   'i18n/pt-BR.json',

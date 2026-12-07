@@ -866,7 +866,4 @@ export function initPomodoro() {
   window.addEventListener('orbit:pomodoro', () => updateFocusStats());
 
   addTask(tick);
-  setInterval(() => {
-    if (!timer.running) updateTitle(formatClock(secondsLeft()));
-  }, 30_000);
 }

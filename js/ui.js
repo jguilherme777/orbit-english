@@ -2,7 +2,7 @@
 
 import { t } from './i18n.js';
 import { motionOff } from './util.js';
-import { metrics } from './loop.js';
+import { addTask, metrics } from './loop.js';
 
 let toastTimer = 0;
 let toastAction = null;
@@ -47,14 +47,16 @@ export function countUp(element, target, { duration = 800, formatter = null } = 
     return;
   }
   const start = performance.now();
+  let stop = null;
   const step = (now) => {
     const progress = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - progress, 3);
     const value = Math.round(from + (to - from) * eased);
     element.textContent = formatter ? formatter(value) : String(value);
-    if (progress < 1) requestAnimationFrame(step);
+    if (progress >= 1) stop?.();
   };
-  requestAnimationFrame(step);
+  // Usa o mesmo ticker de scroll/cena; não abre outro rAF.
+  stop = addTask((time, delta, now) => step(now));
 }
 
 export function celebrate(element) {
@@ -96,22 +98,26 @@ export function initDebug() {
     return;
   }
   output.hidden = false;
-  const update = () => {
+  let last = 0;
+  const update = (now) => {
+    if (now - last < 250) return;
+    last = now;
     const sectionName = document.querySelector(`#${CSS.escape(metrics.section)} h1, #${CSS.escape(metrics.section)} .page-intro h1`);
     const sectionText = sectionName ? sectionName.textContent.trim().replace(/\s+/g, ' ').slice(0, 34) : metrics.section;
     output.textContent = [
-      `${t('debug.title')} · Orbit English v6`,
+      `${t('debug.title')} · Orbit English v6.1`,
       `${t('debug.fps')}: ${metrics.fps}`,
-      `${t('debug.scroll')}: ${metrics.scroll.toFixed(1)}%`,
+      `${t('debug.scroll')}: ${metrics.scroll.toFixed(1)}% · y=${Math.round(metrics.scrollY)}px`,
       `${t('debug.section')}: ${metrics.sectionIndex + 1} · ${sectionText}`,
-      `${t('debug.progress')}: ${metrics.progress.toFixed(1)}%`,
+      `progress: ${(metrics.curve + 1).toFixed(1)} · ${metrics.progress.toFixed(1)}%`,
+      `pixel ratio: ${metrics.pixelRatio.toFixed(2)} · quality: ${metrics.quality}`,
+      `warp: ${metrics.warp.toFixed(2)} · velocity: ${Math.round(metrics.velocity)}px/s`,
       `${t('debug.webgl')}: ${metrics.webgl}`,
       `${t('debug.lang')}: ${metrics.lang}`,
       `${t('debug.motion')}: ${metrics.motion}`,
     ].join('\n');
   };
-  update();
-  window.setInterval(update, 500);
+  addTask((time) => update(time * 1000));
 }
 
 export function setMetaTheme(color) {
@@ -130,9 +136,9 @@ export function debounceFrame(fn) {
   return (...args) => {
     if (scheduled) return;
     scheduled = true;
-    requestAnimationFrame(() => {
+    window.setTimeout(() => {
       scheduled = false;
       fn(...args);
-    });
+    }, 0);
   };
 }

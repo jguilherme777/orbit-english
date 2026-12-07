@@ -5,8 +5,10 @@ import { state, dayRecord, goalConfig, isGoalMet, journeyStats, streak, updateGo
 import { t, fmtDate, getLang } from './i18n.js';
 import { stats, availableCount } from './srs.js';
 import { countUp, celebrate, toast } from './ui.js';
+import { addTask } from './loop.js';
 
 let lastDay = todayKey();
+let dayTimer = 0;
 let goalDialog = null;
 
 function setText(id, value) {
@@ -63,7 +65,7 @@ export function updateOverview() {
   countUp($('#journeyDays'), journey.met);
   setText('journeyPct', `${pct}%`);
   const bar = $('#journeyBar');
-  if (bar) bar.style.width = `${pct}%`;
+  if (bar) bar.style.transform = `scaleX(${clamp(pct / 100, 0, 1)})`;
 
   let journeyTitle = 'journey.title.progress';
   let journeyText = 'journey.text.progress';
@@ -105,7 +107,7 @@ export function updateOverview() {
   const percent = Math.round(ratio * 100);
   setText('goalPct', `${percent}%`);
   const goalBar = $('#goalBar');
-  if (goalBar) goalBar.style.width = `${percent}%`;
+  if (goalBar) goalBar.style.transform = `scaleX(${clamp(percent / 100, 0, 1)})`;
   setText('goalCount', goalLabel(record, goal));
   setText('goalHint', t('goal.hint'));
   const goalTextElement = $('#goalText');
@@ -289,14 +291,17 @@ export function initProgress() {
     updateOverview();
     ensureGoalButton();
   });
-  window.setInterval(() => {
+  addTask((time, delta) => {
+    dayTimer += delta;
+    if (dayTimer < 30) return;
+    dayTimer = 0;
     const current = todayKey();
     if (current !== lastDay) {
       lastDay = current;
       updateOverview();
       window.dispatchEvent(new CustomEvent('orbit:day', { detail: { day: current } }));
     }
-  }, 60_000);
+  });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && todayKey() !== lastDay) {
       lastDay = todayKey();

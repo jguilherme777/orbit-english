@@ -649,4 +649,6 @@ export function initCards() {
   window.addEventListener('orbit:section', (event) => {
     if (event.detail.id === 'flashcards') renderCards();
   });
+  // O init precisa pintar o review stage; antes isso dependia do refresh global.
+  renderCards();
 }

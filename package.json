@@ -1,6 +1,6 @@
 {
   "name": "orbit-english",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "private": true,
   "type": "module",
   "description": "Orbit English — plataforma estática de estudo de inglês com cena 3D, repetição espaçada e tradutor.",

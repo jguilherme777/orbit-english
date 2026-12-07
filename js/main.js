@@ -1,6 +1,6 @@
 /* Ponto de entrada: inicializa i18n, tema, navegação e todos os módulos. */
 
-import { $, motionOff } from './util.js';
+import { $, isLite, motionOff, nextFrame, prefersReducedMotion } from './util.js';
 import { initI18n, setLanguage, t } from './i18n.js';
 import { initTheme } from './theme.js';
 import { initScroll } from './scroll.js';
@@ -107,30 +107,35 @@ function setupGlobalShortcuts() {
 }
 
 function loadScene() {
-  if (sceneModule || sceneLoading || motionOff()) return;
+  if (sceneModule || sceneLoading || isLite()) return;
   sceneLoading = true;
-  import('./scene.js')
+  // Import dinâmico: Three.js não entra no caminho crítico da primeira pintura.
+  import('./orbit3d.js')
     .then((module) => {
       sceneModule = module;
       sceneLoading = false;
-      module.initScene();
+      module.initScene({ reduced: prefersReducedMotion() });
     })
     .catch((error) => {
       sceneLoading = false;
       metrics.webgl = 'error';
+      document.documentElement.classList.add('webgl-off');
       if (location.search.includes('debug')) console.warn('[orbit] scene', error);
     });
 }
 
 function setupScene() {
   const start = () => loadScene();
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(start, { timeout: 1800 });
-  } else {
-    window.setTimeout(start, 900);
-  }
+  // Espera o primeiro frame + idle: a cena nunca atrasa o conteúdo.
+  requestAnimationFrame(() => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(start, { timeout: 1400 });
+    } else {
+      window.setTimeout(start, 700);
+    }
+  });
   window.addEventListener('orbit:lite', () => {
-    if (motionOff()) sceneModule?.destroyScene();
+    if (isLite()) sceneModule?.destroyScene();
     else loadScene();
   });
   window.addEventListener('orbit:refresh', () => {
@@ -139,8 +144,8 @@ function setupScene() {
   });
   const media = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   media?.addEventListener?.('change', () => {
-    if (motionOff()) sceneModule?.destroyScene();
-    else loadScene();
+    if (sceneModule?.setReducedMotion) sceneModule.setReducedMotion(media.matches);
+    else if (!isLite()) loadScene();
   });
 }
 
@@ -175,7 +180,7 @@ function setupPWA() {
       window.__orbitOfflineReady = true;
       window.dispatchEvent(new CustomEvent('orbit:pwa', { detail: { ready: true } }));
     }).catch(() => {});
-    registration.addEventListener('updatefound', () => {
+    registration?.addEventListener?.('updatefound', () => {
       const worker = registration.installing;
       if (!worker) return;
       worker.addEventListener('statechange', () => {
@@ -201,29 +206,56 @@ function updateMotionMetric() {
 
 async function boot() {
   setLoader(0.18);
-  const lang = await initI18n();
-  metrics.lang = lang;
-  setLoader(0.42);
+  // O loader sai no primeiro frame; i18n, fontes e cena continuam em background.
+  requestAnimationFrame(() => {
+    setLoader(1);
+    hideLoader();
+  });
 
-  initTheme();
-  initDebug();
-  initScroll();
-  initProgress();
-  initCards();
-  initPlan();
-  initPomodoro();
-  initPractice();
-  initTranslator();
-  initLibrary();
-  initSettings();
-  setupLanguageMenu();
-  setupMobileMenu();
-  setupGlobalShortcuts();
-  setupPWA();
-  setupScene();
-  startLoop();
+  let lang = document.documentElement.lang || 'pt-BR';
+  try {
+    lang = await initI18n();
+  } catch {
+    /* conteúdo base em pt-BR permanece */
+  }
+  metrics.lang = lang;
+  setLoader(0.5);
+
+  const bootSteps = [
+    initTheme,
+    initDebug,
+    null,
+    initScroll,
+    null,
+    initProgress,
+    null,
+    initCards,
+    initPlan,
+    null,
+    initPomodoro,
+    initPractice,
+    initTranslator,
+    null,
+    initLibrary,
+    initSettings,
+    setupLanguageMenu,
+    setupMobileMenu,
+    setupGlobalShortcuts,
+    setupPWA,
+    null,
+    setupScene,
+    startLoop,
+  ];
+  for (const step of bootSteps) {
+    if (!step) {
+      await nextFrame();
+      continue;
+    }
+    step();
+  }
   updateMotionMetric();
-  window.dispatchEvent(new CustomEvent('orbit:refresh'));
+  // Os módulos já se renderizaram no init; um refresh global aqui só
+  // duplicaria o trabalho e criaria uma tarefa longa no primeiro paint.
   window.addEventListener('orbit:lite', updateMotionMetric);
   window.addEventListener('orbit:lang', () => {
     metrics.lang = document.documentElement.lang || 'pt-BR';
@@ -233,18 +265,11 @@ async function boot() {
     });
   });
   window.addEventListener('orbit:theme', () => updateMotionMetric());
-  setLoader(0.8);
+  setLoader(0.86);
 
-  try {
-    await Promise.race([
-      document.fonts?.ready || Promise.resolve(),
-      new Promise((resolve) => window.setTimeout(resolve, 1400)),
-    ]);
-  } catch {
-    /* fontes são opcionais */
-  }
-  setLoader(1);
-  hideLoader();
+  document.fonts?.ready?.then(() => {
+    window.dispatchEvent(new CustomEvent('orbit:fonts'));
+  }).catch(() => {});
   window.dispatchEvent(new CustomEvent('orbit:ready'));
 }
 

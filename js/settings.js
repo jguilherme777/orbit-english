@@ -339,7 +339,7 @@ function buildSettings() {
   main.append(data);
 
   const about = panel('settings.about');
-  about.append(row('settings.version', null, el('span', 'muted', '6.0.0')));
+  about.append(row('settings.version', null, el('span', 'muted', '6.1.0')));
   about.append(row('settings.method', 'settings.methodText', el('span', 'muted', 'SM-2')));
   about.append(row('settings.privacy', 'settings.privacyText', el('span', 'muted', '100% local')));
   about.append(row('settings.shortcuts', 'settings.shortcutsText', el('span', 'muted', 'Space · 1–4')));
